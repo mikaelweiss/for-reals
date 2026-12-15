@@ -3,6 +3,7 @@ package dev.mikael.forreals.animals;
 import com.mojang.serialization.Codec;
 import dev.mikael.forreals.ForReals;
 import dev.mikael.forreals.Switch;
+import dev.mikael.forreals.climate.BiomeAt;
 import dev.mikael.forreals.climate.Climate;
 import dev.mikael.forreals.time.WorldTime;
 import dev.mikael.forreals.weather.Sky;
@@ -17,7 +18,6 @@ import java.util.Set;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.QuartPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -160,13 +160,13 @@ public final class Herds {
 
 		int centerX = (int)Range.center(Range.xOf(key));
 		int centerZ = (int)Range.center(Range.zOf(key));
-		int quartY = QuartPos.fromBlock(level.getSeaLevel() + BIOME_PROBE_ABOVE_SEA);
+		int probeY = level.getSeaLevel() + BIOME_PROBE_ABOVE_SEA;
 		Set<Species> habitat = EnumSet.noneOf(Species.class);
 		for (int dx = -1; dx <= 1; dx++) {
 			for (int dz = -1; dz <= 1; dz++) {
 				int x = centerX + dx * Range.SIZE_BLOCKS / 4;
 				int z = centerZ + dz * Range.SIZE_BLOCKS / 4;
-				habitat.addAll(SpeciesTypes.nativeTo(level.getNoiseBiome(QuartPos.fromBlock(x), quartY, QuartPos.fromBlock(z))));
+				habitat.addAll(SpeciesTypes.nativeTo(BiomeAt.block(level, x, probeY, z)));
 			}
 		}
 

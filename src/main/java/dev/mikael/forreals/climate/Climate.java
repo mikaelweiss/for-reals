@@ -8,7 +8,6 @@ import dev.mikael.forreals.weather.Weather;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.QuartPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
@@ -83,14 +82,12 @@ public final class Climate {
 	private static BiomeClimate blend(final ServerLevel level, final int chunkX, final int chunkZ) {
 		int centerX = (chunkX << 4) + 8;
 		int centerZ = (chunkZ << 4) + 8;
-		int quartY = QuartPos.fromBlock(level.getSeaLevel() + BIOME_PROBE_ABOVE_SEA);
+		int probeY = level.getSeaLevel() + BIOME_PROBE_ABOVE_SEA;
 		BiomeClimate sum = new BiomeClimate(0, 0, 0, 0);
 		double total = 0;
 		for (int dx = -1; dx <= 1; dx++) {
 			for (int dz = -1; dz <= 1; dz++) {
-				Holder<Biome> biome = level.getNoiseBiome(
-					QuartPos.fromBlock(centerX + dx * BLEND_REACH_BLOCKS), quartY, QuartPos.fromBlock(centerZ + dz * BLEND_REACH_BLOCKS)
-				);
+				Holder<Biome> biome = BiomeAt.block(level, centerX + dx * BLEND_REACH_BLOCKS, probeY, centerZ + dz * BLEND_REACH_BLOCKS);
 				var climate = BiomeClimates.ownClimate(biome);
 				if (climate.isPresent()) {
 					double weight = (2 - Math.abs(dx)) * (2 - Math.abs(dz));
@@ -101,7 +98,7 @@ public final class Climate {
 		}
 
 		if (total == 0) {
-			return BiomeClimates.fromBiome(level.getNoiseBiome(QuartPos.fromBlock(centerX), quartY, QuartPos.fromBlock(centerZ)));
+			return BiomeClimates.fromBiome(BiomeAt.block(level, centerX, probeY, centerZ));
 		}
 
 		return sum.dividedBy(total);

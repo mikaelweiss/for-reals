@@ -21,7 +21,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class BiomeFilterMixin {
 	@Inject(method = "shouldPlace", at = @At("HEAD"), cancellable = true)
 	private void forreals$plantsGrowInPatches(final PlacementContext context, final RandomSource random, final BlockPos origin, final CallbackInfoReturnable<Boolean> cir) {
-		if (Switch.isOn() && context.topFeature().isPresent() && !Vegetation.grows(context.getLevel(), context.topFeature().get(), origin, random)) {
+		//? if >=26.4 {
+		var level = context.level();
+		//?} else {
+		/*var level = context.getLevel();
+		*///?}
+		if (Switch.isOn() && context.topFeature().isPresent() && !Vegetation.grows(level, context.topFeature().get(), origin, random)) {
 			cir.setReturnValue(false);
 		}
 	}

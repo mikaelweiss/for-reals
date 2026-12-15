@@ -16,20 +16,20 @@ Animal herds and predators that keep each other in balance.
 
 ## Development
 
-Fabric mod for Minecraft 26.3. All logic runs on the server, so it works on a dedicated server and in singleplayer (which runs an integrated server). Players joining a dedicated server do not need the mod installed.
+Fabric mod for Minecraft 26.3 and 26.4. All logic runs on the server, so it works on a dedicated server and in singleplayer (which runs an integrated server). Players joining a dedicated server do not need the mod installed.
 
-Requires Java 25.
+Requires Java 25. Code that differs between versions sits behind [Stonecutter](https://stonecutter.kikugie.dev) comments. `climate/BiomeAt.java` holds the biome lookup, since 26.4 stores a biome per block. Each version has a node under `versions/` with its own dependency versions.
 
-- `./gradlew runClient` launches the game with the mod for singleplayer testing.
-- `./gradlew runServer` launches a dedicated server with the mod. Accept the EULA in `run/eula.txt` on first launch.
-- `./gradlew build` writes the mod jar to `build/libs/` and runs the unit tests.
-- `./gradlew runGameTest` runs the game tests in a headless server.
+- `./gradlew :26.4:runClient` launches the game with the mod for singleplayer testing.
+- `./gradlew :26.4:runServer` launches a dedicated server with the mod. Accept the EULA in `run/eula.txt` on first launch.
+- `./gradlew build` writes a jar per version to `versions/<minecraft version>/build/libs/` and runs the unit tests.
+- `./gradlew :26.4:runGameTest` runs the game tests in a headless server.
 
 The design is in [docs/](docs): what vanilla gets wrong, the principles, and the plan.
 
 ## Installation
 
-Put the mod jar and the Fabric API jar in the `mods/` folder of a Fabric 26.3 server or client instance.
+Put the mod jar and the Fabric API jar in the `mods/` folder of a Fabric 26.3 or 26.4 server or client instance. Use the jar built for that version.
 
 Installing the mod changes nothing by itself. Each world chooses whether to use it.
 

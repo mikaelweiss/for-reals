@@ -105,7 +105,12 @@ final class Behavior {
 		if (level.isDarkOutside()
 			&& wolf.getRandom().nextInt(WARNING_ODDS_PER_SECOND) == 0
 			&& level.getNearestPlayer(wolf, WARNING_REACHES_PLAYERS_WITHIN) != null) {
-			level.playSound(
+			//? if >=26.4 {
+			SoundEvents.WOLF_SOUNDS.get(WolfSoundVariants.SoundSet.CLASSIC).adultSounds().ambientSound().ifPresent(
+				sound -> level.playSound(null, wolf.blockPosition(), sound.value(), SoundSource.NEUTRAL, WARNING_VOLUME, WARNING_PITCH)
+			);
+			//?} else {
+			/*level.playSound(
 				null,
 				wolf.blockPosition(),
 				SoundEvents.WOLF_SOUNDS.get(WolfSoundVariants.SoundSet.CLASSIC).adultSounds().ambientSound().value(),
@@ -113,6 +118,7 @@ final class Behavior {
 				WARNING_VOLUME,
 				WARNING_PITCH
 			);
+			*///?}
 		}
 	}
 }

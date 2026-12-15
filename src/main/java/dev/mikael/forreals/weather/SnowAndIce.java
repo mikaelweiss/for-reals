@@ -102,7 +102,11 @@ public final class SnowAndIce {
 				level.setBlock(below, Blocks.ICE.defaultBlockState(), allAtOnce ? QUIET : Block.UPDATE_ALL);
 			}
 		} else if (temperature > THAW_ABOVE && level.getBlockState(below).is(Blocks.ICE)) {
-			level.setBlock(below, IceBlock.meltsInto(), allAtOnce ? QUIET : Block.UPDATE_ALL);
+			//? if >=26.4 {
+			level.setBlock(below, ((IceBlock) Blocks.ICE).meltsInto(), allAtOnce ? QUIET : Block.UPDATE_ALL);
+			//?} else {
+			/*level.setBlock(below, IceBlock.meltsInto(), allAtOnce ? QUIET : Block.UPDATE_ALL);
+			*///?}
 			return;
 		}
 

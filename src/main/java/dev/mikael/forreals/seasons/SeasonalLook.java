@@ -1,6 +1,7 @@
 package dev.mikael.forreals.seasons;
 
 import dev.mikael.forreals.ForReals;
+import dev.mikael.forreals.climate.BiomeAt;
 import dev.mikael.forreals.climate.BiomeClimate;
 import dev.mikael.forreals.climate.Climate;
 import dev.mikael.forreals.climate.ClimateModel;
@@ -180,7 +181,7 @@ public final class SeasonalLook {
 
 	/** The biome a client should be told is at this spot right now. */
 	public static Holder<Biome> lookAt(final ServerLevel level, final BlockPos pos) {
-		return new ChunkSeason(level, ChunkPos.containing(pos)).lookOf(level, level.getNoiseBiome(pos.getX() >> 2, pos.getY() >> 2, pos.getZ() >> 2), pos.getX(), pos.getY(), pos.getZ());
+		return new ChunkSeason(level, ChunkPos.containing(pos)).lookOf(level, BiomeAt.block(level, pos.getX(), pos.getY(), pos.getZ()), pos.getX(), pos.getY(), pos.getZ());
 	}
 
 	/** The parts of the season that are the same across one chunk. */
@@ -231,7 +232,17 @@ public final class SeasonalLook {
 		for (int index = 0; index < sections.length; index++) {
 			PalettedContainer<Holder<Biome>> container = sections[index].getBiomes().recreate();
 			int minY = chunk.getSectionYFromSectionIndex(index) << 4;
-			for (int qx = 0; qx < 4; qx++) {
+			//? if >=26.4 {
+			for (int x = 0; x < 16; x++) {
+				for (int y = 0; y < 16; y++) {
+					for (int z = 0; z < 16; z++) {
+						Holder<Biome> real = sections[index].getBiome(x, y, z);
+						container.set(x, y, z, season.lookOf(level, real, minX + x, minY + y, minZ + z));
+					}
+				}
+			}
+			//?} else {
+			/*for (int qx = 0; qx < 4; qx++) {
 				for (int qy = 0; qy < 4; qy++) {
 					for (int qz = 0; qz < 4; qz++) {
 						Holder<Biome> real = sections[index].getNoiseBiome(qx, qy, qz);
@@ -239,6 +250,7 @@ public final class SeasonalLook {
 					}
 				}
 			}
+			*///?}
 
 			looks.add(container);
 			size += container.getSerializedSize();
